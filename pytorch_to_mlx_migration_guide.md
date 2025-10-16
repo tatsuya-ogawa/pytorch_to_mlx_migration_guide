@@ -127,7 +127,7 @@ python3 tools/pytorch_mlx/weight_mapping_analyzer.py \
 
 ### 4.3 学習ループと最適化
 
-MLX Swift は学習用の API も備えているため、基本的には MLX のチュートリアル通りに `Optimizer` と `autograd` を組み合わせれば学習ループを構築できます。PyTorch の学習コードを Swift に置き換える際も、`loss.backward()` → `optimizer.step()` に相当する処理は MLX の `Grad` と最適化器で代替可能です。ただし、学習途中で Metal カーネルによるカスタム処理（例: 特殊な勾配操作や GPU 上の手続き処理）を挟んでいる場合はそのまま移植できないので、Swift 側で同等の機構を用意するか、該当部分だけ PyTorch で残す検討が必要です。
+MLX Swift は学習用の API も備えているため、基本的には MLX のチュートリアル通りに `Optimizer` と `autograd` を組み合わせれば学習ループを構築できます。PyTorch の学習コードを Swift に置き換える際も、`loss.backward()` → `optimizer.step()` に相当する処理は MLX の `Grad` と最適化器で代替可能です。ただし、学習途中で Metal カーネルによるカスタム処理（例: 特殊な勾配操作や GPU 上の手続き処理）を挟んでいる場合はそのまま移植できないので、Swift 側でMLXで同等の機構を用意するか、Metalでbackward処理を実装する必要があります。
 
 ### 4.4 データローダー／前処理
 
@@ -257,4 +257,6 @@ python3 tools/pytorch_mlx/comparison/safetensor_visualizer.py \
 - **ファイル I/O とフォーマット差異**  
   PyTorch の `.pt` 形式と MLX の `.npz`/`.safetensors` では保存形式が異なります。重み移行の際は、提供されているコンバータ（`convert_triposr_to_mlx.py`）や自作ユーティリティで形式の差を吸収し、`weight_mapping_analyzer.py` などで検証してください。
 
-## 11. 追加リソース
+## 8. 追加リソース
+
+- このガイドラインを適用して移行したリポジトリ: [TripoSRMlx](https://github.com/tatsuya-ogawa/TripoSRMlx)
