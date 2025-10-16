@@ -146,6 +146,7 @@ MLX への移行後は、**最終出力または中間出力を safetensor 形�
 
 2. **MLX 側の解析 JSON を作成**  
    MLX モジュールの `parameters()` から同様のメタ情報を収集し、`mlx_analysis.json` として保存します。フォーマット例は `tools/pytorch_mlx/examples/mlx_analysis.json` を参照し、自分の MLX 実装でも同じ構造の JSON を生成します（Swift/MLX 側でエクスポート API を用意するか、補助的に Python スクリプトへ出力するなど）。
+   なお、PyTorch からダンプした `pytorch_analysis.json` を Swift プロジェクト側に持ち込み、比較時に直接読み込めるよう `Bundle` 内へ配置しておくと、アプリから即座に構造検証を回すことができ効率的です。
 
 3. **構造比較スクリプトを実行**  
     `tools/pytorch_mlx/structure_comparator.py` を使うと、欠損キーや形状不一致をセクション別にレポートできます。
