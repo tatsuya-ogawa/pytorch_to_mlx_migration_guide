@@ -250,13 +250,14 @@ python3 tools/pytorch_mlx/comparison/safetensor_visualizer.py \
 ## 7. よくある課題と対処法
 
 - **Marching Cubes の代替実装**  
-  MLX には PyTorch のような `torchvision.ops.marching_cubes` 相当のライブラリがありません。逆伝播が不要な用途であれば、Metal Shading Language (MSL) でカスタムシェーダーを実装し、Swift から呼び出す構成が必要になります。このリポジトリでは `TripoSRMlx/TripoSRMlx/Shaders/GridSample.metal` のように Metal カーネルを用意し、Swift 側でバッファを構築して実行しています。
+  MLX には PyTorch のような `torchvision.ops.marching_cubes` 相当のライブラリがありません。逆伝播が不要な用途であれば、Metal Shading Language (MSL) でカスタムシェーダーを実装し、Swift から呼び出す構成が必要になります。
+  
 - **GPU/Metal 標準ライブラリの差異**  
   PyTorch で CUDA カーネルに頼っていた処理は、MLX では Metal または CPU 実装を自作する必要があります。`simd` ベースの Swift 実装や Metal コンピュートシェーダーを活用し、必要に応じて `MLXNN` の演算と組み合わせてください。
 - **Autograd の未対応部位**  
   MLX は autograd をサポートしていますが、すべての演算が PyTorch と同じ勾配を持つとは限りません。特殊演算を追加する場合、勾配伝播が必要かどうかを明確にし、必要なら Swift 側でカスタム勾配を定義するか、学習部分を Python/PyTorch で維持するなどの判断が求められます。
 - **ファイル I/O とフォーマット差異**  
-  PyTorch の `.pt` 形式と MLX の `.npz`/`.safetensors` では保存形式が異なります。重み移行の際は、提供されているコンバータ（`convert_triposr_to_mlx.py`）や自作ユーティリティで形式の差を吸収し、`weight_mapping_analyzer.py` などで検証してください。
+  PyTorch の `.pt` 形式と MLX の `.npz`/`.safetensors` では保存形式が異なります。重み移行の際は、`tools/pytorch_mlx/convert_checkpoint_to_mlx.py` などのコンバータを使って形式の差を吸収し、`weight_mapping_analyzer.py` などで検証してください。
 
 ## 8. 追加リソース
 
